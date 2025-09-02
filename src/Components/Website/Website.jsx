@@ -17,6 +17,10 @@ export default function Website() {
     }
   };
 
+  const sendForm = () => {
+    window.open("http://wa.me/2349159298135", "_blank");
+  }
+
   const plans = [
     {
       name: "Home Basic",
@@ -308,7 +312,7 @@ export default function Website() {
               <label className="form-label">What do you want to power?
                 <textarea className="form-textarea" rows={4} placeholder="e.g., 1 freezer, TVs, ACs, office equipment"/>
               </label>
-              <button type="button" className="form-button">Request Quote</button>
+              <button type="button" onClick={sendForm} className="form-button">Request Quote</button>
               <p className="form-disclaimer">By submitting, you agree to be contacted by 22Fix Solar via phone/WhatsApp/email.</p>
             </form>
 
