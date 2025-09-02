@@ -1,7 +1,67 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import './Website.css';
+import { CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
+import Solarplant from '../../image/solar-plant.png';
 
 export default function Website() {
+  const plansRef = useRef(null);
+
+  const scrollPlans = (direction) => {
+    if (plansRef.current) {
+      const scrollAmount = 300;
+      if (direction === 'left') {
+        plansRef.current.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+      } else {
+        plansRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      }
+    }
+  };
+
+  const plans = [
+    {
+      name: "Home Basic",
+      price: "₦6,500,000",
+      oldPrice: "₦7,500,000",
+      features: ["5kVA Inverter", "10kWH Lithium Battery", "Solar Panels", "Accessories", "Installation"],
+      link: "https://wa.link/cay4ej"
+    },
+    {
+      name: "Home Plus",
+      price: "₦12,000,000",
+      oldPrice: "₦11,000,000",
+      features: ["8kVA Inverter", "15kWH Lithium Battery", "Solar Panels", "Accessories", "Installation"],
+      link: "https://wa.link/ivgh8o"
+    },
+    {
+      name: "Home Pro",
+      price: "₦18,000,000",
+      oldPrice: "₦17,000,000",
+      features: ["12kVA Inverter", "20kWH Lithium Battery", "Solar Panels", "Accessories", "Installation"],
+      link: "https://wa.link/318bm5"
+    },
+    {
+      name: "Business Kit",
+      price: "₦21,000,000",
+      oldPrice: "₦20,000,000",
+      features: ["15kVA Inverter", "30kWH Lithium Battery", "Solar Panels", "Accessories", "Installation"],
+      link: "https://wa.link/dee3yl"
+    },
+    {
+      name: "Enterprise Solution",
+      price: "₦27,000,000",
+      oldPrice: "₦26,800,000",
+      features: ["20kVA Inverter", "40kWH Lithium Battery", "Solar Panels", "Accessories", "Installation"],
+      link: "https://wa.link/y99j7d"
+    },
+    {
+      name: "Industrial Package",
+      price: "₦40,000,000",
+      oldPrice: "₦39,000,000",
+      features: ["30kVA Inverter", "60kWH Lithium Battery", "Solar ", "Accessories", "Installation"],
+      link: "https://wa.link/hdbu7b"
+    },
+  ];
+
   return (
     <div className="website-container">
       {/* Sticky Nav */}
@@ -18,6 +78,7 @@ export default function Website() {
             </a>
             <nav className="nav-menu">
               <a href="#solutions" className="nav-link">Our Solutions</a>
+              <a href="#plans" className="nav-link">Plans</a>
               <a href="#why" className="nav-link">Why Choose Us</a>
               <a href="#cases" className="nav-link">Case Studies</a>
               <a href="#contact" className="nav-link">Contact</a>
@@ -42,7 +103,7 @@ export default function Website() {
               </p>
               <div className="hero-buttons">
                 <a href="#contact" className="primary-button">Request a Site Survey</a>
-                <a href="#solutions" className="secondary-button">See Solutions</a>
+                <a href="#plans" className="secondary-button">View Plans</a>
               </div>
               <div className="hero-features">
                 <div className="feature-item">
@@ -53,7 +114,7 @@ export default function Website() {
                   <svg viewBox="0 0 24 24" className="feature-icon">
                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.9 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/>
                   </svg>
-                  5‑Year Warranty Options
+                  5-Year Warranty Options
                 </div>
                 <div className="feature-item">
                   <svg viewBox="0 0 24 24" className="feature-icon">
@@ -65,12 +126,59 @@ export default function Website() {
             </div>
             <div className="hero-visual">
               <div className="visual-container">
+                {/* <img src={Solarplant} alt="solar-plant-image" className="plant-img" /> */}
                 <div className="visual-content">
                   <div className="visual-emoji">☀️⚡</div>
                   <p className="visual-text">Smart hybrid systems • Lithium batteries • Pro installation • Remote monitoring</p>
                 </div>
               </div>
-              <div className="visual-badge">NEMSA‑compliant • Insured</div>
+              <div className="visual-badge">NEMSA-compliant • Insured</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PLANS / FLASH SALE */}
+      <section id="plans" className="plans-section">
+        <div className="section-container">
+          <div className="plans-header">
+            <div>
+              <h2 className="section-title">Flash Sale</h2>
+              <p className="section-description">From compact home kits to estate-wide and commercial system, built for reliability and ROI.</p>
+            </div>
+            <div className="plans-nav-buttons">
+              <button className="plans-nav-button" onClick={() => scrollPlans('left')}>
+                <ChevronLeft size={20} />
+              </button>
+              <button className="plans-nav-button" onClick={() => scrollPlans('right')}>
+                <ChevronRight size={20} />
+              </button>
+            </div>
+          </div>
+          
+          <div className="plans-container">
+            <div className="plans-scroll-wrapper" ref={plansRef}>
+              {plans.map((p) => (
+                <div key={p.name} className="plan-card">
+                  <div className="plan-card-header">
+                    <h3 className="plan-name">{p.name}</h3>
+                    <span className="plan-badge">Limited Offer</span>
+                  </div>
+                  <div className="plan-old-price">{p.oldPrice}</div>
+                  <div className="plan-price">{p.price}</div>
+                  <ul className="plan-features">
+                    {p.features.map((f) => (
+                      <li key={f} className="plan-feature-item">
+                        <CheckCircle2 className="plan-feature-icon" />
+                        <span className="plan-feature-text">{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={p.link} className="plan-button">
+                    Get this plan
+                  </a>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -80,33 +188,33 @@ export default function Website() {
       <section id="solutions" className="solutions-section">
         <div className="section-container">
           <h2 className="section-title">Our Solutions</h2>
-          <p className="section-description">From compact home kits to estate‑wide and commercial systems, built for reliability and ROI.</p>
+          <p className="section-description">From compact home kits to estate-wide and commercial systems, built for reliability and ROI.</p>
 
           <div className="solutions-grid">
             {[
               {
                 title: 'Home & SME Hybrid Systems',
-                bullets: ['Run lights, TV, freezer, routers', '3–10kVA inverters, lithium batteries', 'Installment plans available'],
+                bullets: ['Run lights, TV, freezer, routers', '3-10kVA inverters, lithium batteries', 'Installment plans available'],
               },
               {
-                title: 'Estate & Multi‑Unit Power',
-                bullets: ['Centralized or unit‑based systems', 'Load analysis & phased rollout', '24/7 monitoring & maintenance'],
+                title: 'Estate & Multi-Unit Power',
+                bullets: ['Centralized or unit-based systems', 'Load analysis & phased rollout', '24/7 monitoring & maintenance'],
               },
               {
                 title: 'Commercial & Industrial',
-                bullets: ['Hotels, hospitals, schools, banks', '20–500kVA solutions', 'O&M + SLAs for uptime'],
+                bullets: ['Hotels, hospitals, schools, banks', '20-500kVA solutions', 'O&M + SLAs for uptime'],
               },
               {
                 title: 'Solar Street/Area Lighting',
-                bullets: ['Roads, estates, campuses', 'Dusk‑to‑dawn automation', 'Vandal‑resistant hardware'],
+                bullets: ['Roads, estates, campuses', 'Dusk-to-dawn automation', 'Vandal-resistant hardware'],
               },
               {
                 title: 'Energy Audits & Optimization',
-                bullets: ['On‑site assessment', 'Load balancing & efficiency', 'Bill reduction strategies'],
+                bullets: ['On-site assessment', 'Load balancing & efficiency', 'Bill reduction strategies'],
               },
               {
                 title: 'Maintenance & AMC',
-                bullets: ['Preventive visits', 'Emergency call‑outs', 'Performance reporting'],
+                bullets: ['Preventive visits', 'Emergency call-outs', 'Performance reporting'],
               },
             ].map((card) => (
               <div key={card.title} className="solution-card">
@@ -126,8 +234,8 @@ export default function Website() {
           <h2 className="section-title">Why Choose Us</h2>
           <div className="features-grid">
             {[
-              {title: 'Engineering‑First', text: 'Certified engineers, proper load study, right‑sizing. No guesswork.'},
-              {title: 'Top‑Tier Hardware', text: 'Tier‑1 panels, LiFePO₄ batteries, reputable inverter brands.'},
+              {title: 'Engineering-First', text: 'Certified engineers, proper load study, right-sizing. No guesswork.'},
+              {title: 'Top-Tier Hardware', text: 'Tier-1 panels, LiFePO₄ batteries, reputable inverter brands.'},
               {title: 'Uptime Guarantee', text: 'SLAs with guaranteed response times and spare part stock.'},
               {title: 'Transparent Pricing', text: 'Clear BOQs, no hidden costs, optional financing.'},
             ].map((f) => (
@@ -153,7 +261,7 @@ export default function Website() {
 
           <div className="cases-grid">
             {[
-              {title: 'Lekki 40‑Unit Estate', impact: '95% diesel reduction, 24/7 uptime', size: '320kWh • 60kW hybrid'},
+              {title: 'Lekki 40-Unit Estate', impact: '95% diesel reduction, 24/7 uptime', size: '320kWh • 60kW hybrid'},
               {title: 'Victoria Island Boutique Hotel', impact: 'Eliminated generator noise complaints', size: '180kWh • 40kW hybrid'},
               {title: 'Ikeja Private School', impact: 'Computer labs run all day', size: '120kWh • 25kW hybrid'},
             ].map((c) => (
@@ -210,16 +318,16 @@ export default function Website() {
               <div className="info-grid">
                 <div className="info-card">
                   <p className="info-label">Phone</p>
-                  <p className="info-value">+234 (0) 800 000 0000</p>
+                  <p className="info-value">+234 (0) 915 929 8135</p>
                 </div>
                 <div className="info-card">
                   <p className="info-label">Email</p>
-                  <p className="info-value">sales@22fixsolar.com</p>
+                  <p className="info-value">the22fix@gmail.com</p>
                 </div>
               </div>
               <div className="hours-card">
                 <p className="info-label">Hours</p>
-                <p className="info-value">Mon–Sat: 8:00–18:00</p>
+                <p className="info-value">Mon-Sat: 8:00-18:00</p>
               </div>
             </div>
           </div>
@@ -232,6 +340,7 @@ export default function Website() {
           <div className="footer-links">
             <a href="#home" className="footer-link">Home</a>
             <a href="#solutions" className="footer-link">Solutions</a>
+            <a href="#plans" className="footer-link">Plans</a>
             <a href="#why" className="footer-link">Why Us</a>
             <a href="#cases" className="footer-link">Case Studies</a>
             <a href="#contact" className="footer-link">Contact</a>
